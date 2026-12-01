@@ -1,0 +1,29 @@
+#include<stdio.h>
+#include"practice.h"
+void MatrixPseudoInverse3x3(float* matrixA, float* result)
+{
+    float det;
+    float adj[9];
+    MatrixDet3x3(matrixA, &det);
+    if(det != 0)
+    {
+        MatrixAdjoint3x3(matrixA, adj);
+        for(int i = 0; i < 9; i++)
+        {
+            result[i] = adj[i] / det;
+        }
+    }
+    else
+    {
+        // If the determinant is zero, we can compute the pseudo-inverse using the formula:
+        // A^+ = (A^T * A)^-1 * A^T
+        float transpose[9];
+        float product[9];
+        float inverse[9];
+
+        MatrixTranspose(matrixA, transpose);
+        MatrixMultiplication(transpose, matrixA, product);
+        MatrixInverse3x3(product, inverse);
+        MatrixMultiplication(inverse, transpose, result);
+    }
+}
