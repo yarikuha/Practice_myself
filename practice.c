@@ -26,9 +26,11 @@ void MatrixPseudoInverse3x3(float* matrixA, float* result)
         MatrixInverse3x3(product, inverse);
         MatrixMultiplication(inverse, transpose, result);
     }
+}
 void MatrixDet2x2(float* matrixA, float* result)
 {
     *result = matrixA[0] * matrixA[3] - matrixA[1] * matrixA[2];
+}
 void MatrixElementWiseMultiplication(float* matrixA, float* matrixB, float* result)
 {
     int i, j;
@@ -37,6 +39,9 @@ void MatrixElementWiseMultiplication(float* matrixA, float* matrixB, float* resu
         for(j=0; j<3; j++)
         {
             result[i*3+j] = matrixA[i*3+j] * matrixB[i*3+j];
+        }
+    }
+}
 #include <stdio.h>
 #include"practice.h"
 void MatrixMultiplication(float* matrixA, float* matrixB, float* result)
@@ -67,7 +72,8 @@ void MatrixTranspose(float* matrixA, float* result)
     result[8] = matrixA[8];
 }
 #include "practice.h"
-void MatrixAddition(float* matrixA, float* matrixB, float* result){
+void MatrixAddition(float* matrixA, float* matrixB, float* result)
+{
     int i;
     for ( i = 0; i < 9; i++) {
         result[i] = matrixA[i] + matrixB[i];
