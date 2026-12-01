@@ -26,4 +26,7 @@ void MatrixPseudoInverse3x3(float* matrixA, float* result)
         MatrixInverse3x3(product, inverse);
         MatrixMultiplication(inverse, transpose, result);
     }
+void MatrixDet2x2(float* matrixA, float* result)
+{
+    *result = matrixA[0] * matrixA[3] - matrixA[1] * matrixA[2];
 }
