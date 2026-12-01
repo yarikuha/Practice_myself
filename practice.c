@@ -66,3 +66,10 @@ void MatrixTranspose(float* matrixA, float* result)
     result[7] = matrixA[5];
     result[8] = matrixA[8];
 }
+#include "practice.h"
+void MatrixAddition(float* matrixA, float* matrixB, float* result){
+    int i;
+    for ( i = 0; i < 9; i++) {
+        result[i] = matrixA[i] + matrixB[i];
+    }
+}
